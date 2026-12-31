@@ -1,33 +1,40 @@
-# Personal Budget Manager (JavaFX + MySQL)
+ # Personal Budget Manager (JavaFX + MySQL)
 
-## Lagbe
-JDK 17+, MySQL 8, IntelliJ IDEA (Maven shoho). Prothom build e internet lagbe.
+## Requirements
+- JDK 17 or later
+- Apache Maven
+- MySQL 8, or MariaDB (included with XAMPP)
+- VS Code (with Extension Pack for Java) or IntelliJ IDEA
+- An internet connection for the first build
 
-## Chalano
-1. MySQL Workbench e `database/schema.sql` pura run koro.
-2. `src/main/resources/db.properties` e nijer MySQL user/password dao.
-3. IntelliJ diye folder ta Open koro, Maven load howa porjonto wait koro.
-4. Maven panel theke `javafx:run` (ba terminal e `mvn javafx:run`).
-5. App e Register kore shuru koro.
+## How to Run
+1. Start your MySQL or MariaDB server.
+2. Run the whole `database/schema.sql` script using MySQL Workbench, or import it through phpMyAdmin.
+3. Enter your database username and password in `src/main/resources/db.properties`.
+4. Open the project folder in your IDE and wait for Maven to load.
+5. Run `mvn javafx:run` in the terminal.
+6. Register a new account, or use the demo account below.
 
-## Demo data
-Schema setup and database configuration er por sample account/data seed korte PowerShell e run koro:
+## Demo Data
+After setting up the schema and database configuration, run this command in PowerShell to add a sample account and data:
 
-```powershell
-mvn '-Dexec.mainClass=budget.DatabaseSeeder' org.codehaus.mojo:exec-maven-plugin:3.5.0:java
-```
+    mvn '-Dexec.mainClass=budget.DatabaseSeeder' org.codehaus.mojo:exec-maven-plugin:3.5.0:java
 
-Demo login: `demo@budget.local` / `demo1234`. Seeder abar chalale existing demo data duplicate korbe na.
+Demo login: `demo@budget.local` / `demo1234`
 
-Test: `mvn test`
+Running the seeder again does not duplicate the existing demo data.
 
-## Structure
-- `model`: data
-- `dao`: JDBC query ar transaction (commit/rollback)
-- `ui`: JavaFX screen
-- `util`: budget rule ar password hashing
+## Testing
+    mvn test
 
-## Documentation er sathe parthokko
-- `transactions.is_opening`: opening balance jeno income e na gone.
-- `goal_contributions.transaction_id`: contribution delete korle goal o thik hoy.
-- Wallet balance minus hoye jabe emon expense/delete app reject kore.
+## Project Structure
+- `model`: data classes
+- `dao`: JDBC queries and transactions (commit/rollback)
+- `db`: database connection
+- `ui`: JavaFX screens
+- `util`: budget rules and password hashing
+
+## Additions to the Documented Design
+- `transactions.is_opening`: keeps opening balances from being counted as income.
+- `goal_contributions.transaction_id`: deleting a contribution also updates the savings goal.
+- The app rejects any expense or deletion that would make a wallet balance negative.
